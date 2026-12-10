@@ -25,6 +25,7 @@ import {
   toFiniteNumber,
 } from "../lib/format";
 import { formatSummaryCost } from "../lib/summary-cost";
+import { isLocalDashboardHost } from "../lib/host-mode";
 import { shouldShowInstallCard } from "../lib/install-status";
 import { getMockNow, isMockEnabled } from "../lib/mock-data";
 import { publishUsageLimitsPreloadState } from "../lib/dashboard-preload.js";
@@ -267,9 +268,7 @@ export function DashboardPage({
     linkCodeRefreshToken,
   ]);
 
-  // 本地模式判断
-  const isLocalMode = typeof window !== "undefined" &&
-    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+  const isLocalMode = isLocalDashboardHost();
 
   useEffect(() => {
     // 本地模式：跳过登录检查，直接获取 userStatus

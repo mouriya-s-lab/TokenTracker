@@ -1,6 +1,7 @@
 import { createClient } from "@insforge/sdk";
 import { functionUrlFor } from "./function-url";
 import { validateInsforgeDeployment } from "./insforge-deployment-config.mjs";
+import { isLocalDashboardHost } from "./host-mode";
 
 /**
  * Production InsForge cloud — hardcoded fallback so deployments that don't
@@ -28,7 +29,7 @@ declare global {
 }
 
 function localHost() {
-  return typeof window !== "undefined" && ["localhost", "127.0.0.1"].includes(window.location.hostname);
+  return isLocalDashboardHost();
 }
 export function getInsforgeConfiguration() {
   const runtime = typeof window === "undefined" ? undefined : window.__TOKENTRACKER_RUNTIME_CONFIG__;

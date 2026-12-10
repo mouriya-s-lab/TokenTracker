@@ -4,6 +4,7 @@ import { isMockEnabled } from "../lib/mock-data";
 import { getTimeZoneCacheKey } from "../lib/timezone";
 import { fetchCloudUsageModelBreakdown, getUsageModelBreakdown } from "../lib/api";
 import { useLatestRequestGuard } from "./use-latest-request-guard";
+import { isLocalDashboardHost } from "../lib/host-mode";
 
 export function useUsageModelBreakdown({
   baseUrl,
@@ -71,8 +72,7 @@ export function useUsageModelBreakdown({
     }
   }, [storageKey]);
 
-  const isLocalMode = typeof window !== "undefined" &&
-    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+  const isLocalMode = isLocalDashboardHost();
 
   const beginRequest = useLatestRequestGuard([
     baseUrl,

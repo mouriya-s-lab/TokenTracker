@@ -1,4 +1,5 @@
 import { isNativeEmbed, isNativeWindowsApp } from "./native-bridge.js";
+import { isLocalDashboardHost } from "./host-mode";
 
 /**
  * Anonymous product analytics (PostHog), covering all four dashboard
@@ -29,8 +30,7 @@ export function resolveAnalyticsShell() {
   if (typeof window === "undefined") return "web";
   if (isNativeEmbed()) return "mac-app";
   if (isNativeWindowsApp()) return "win-app";
-  const host = window.location.hostname;
-  if (host === "localhost" || host === "127.0.0.1") return "cli-localhost";
+  if (isLocalDashboardHost()) return "cli-localhost";
   return "web";
 }
 

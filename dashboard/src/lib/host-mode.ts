@@ -2,11 +2,28 @@
  * Distinguishes local CLI / NPX / embedded-app usage (loopback) from a public deployment hostname.
  * Used for default route (dashboard vs landing) and Home link targets.
  */
-/** True when the dashboard is served from loopback, i.e. the local CLI/app is backing it. */
+function isNetBirdIpv4(hostname: string): boolean {
+  const parts = hostname.split(".");
+  if (parts.length !== 4) return false;
+  const nums = parts.map((part) => (/^\d{1,3}$/.test(part) ? Number(part) : NaN));
+  if (nums.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return false;
+  return nums[0] === 100 && nums[1] >= 64 && nums[1] <= 127;
+}
+
 export function isLocalDashboardHost(): boolean {
   if (typeof window === "undefined") return false;
-  const h = window.location.hostname;
-  return h === "localhost" || h === "127.0.0.1" || h === "::1";
+  if (typeof (window as Window & { __TOKENTRACKER_RUNTIME_CONFIG__?: unknown }).__TOKENTRACKER_RUNTIME_CONFIG__ !== "undefined") {
+    return true;
+  }
+  const h = window.location?.hostname || "";
+  return (
+    h === "localhost" ||
+    h === "127.0.0.1" ||
+    h === "::1" ||
+    h === "[::1]" ||
+    h.endsWith(".mouriya.lan") ||
+    isNetBirdIpv4(h)
+  );
 }
 
 /** Path to open the dashboard from marketing: loopback keeps `/` as dashboard; public deploy uses `/dashboard` while `/` stays landing. */
