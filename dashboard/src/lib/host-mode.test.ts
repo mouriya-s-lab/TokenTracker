@@ -13,8 +13,12 @@ describe("isLocalDashboardHost", () => {
     "::1",
     "[::1]",
     "macmini.mouriya.lan",
+    "macmini.hb.lan",
     "tokentracker.int.237575.xyz",
     "100.85.126.69",
+    "192.168.1.220",
+    "10.0.0.5",
+    "172.16.1.10",
     "100.64.0.1",
     "100.127.255.254",
   ])("treats %s as a local dashboard host", (hostname) => {
@@ -37,7 +41,8 @@ describe("isLocalDashboardHost", () => {
     "preview.example.test",
     "100.63.255.255",
     "100.128.0.1",
-    "192.168.1.22",
+    "172.32.0.1",
+    "8.8.8.8",
     "mouriya.lan.evil.test",
     "int.237575.xyz.evil.test",
   ])("does not treat %s as a local dashboard host", (hostname) => {
