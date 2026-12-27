@@ -22,6 +22,7 @@ export function isLocalDashboardHost(): boolean {
     h === "::1" ||
     h === "[::1]" ||
     h.endsWith(".mouriya.lan") ||
+    h.endsWith(".int.237575.xyz") ||
     isNetBirdIpv4(h)
   );
 }

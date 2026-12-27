@@ -13,6 +13,7 @@ describe("isLocalDashboardHost", () => {
     "::1",
     "[::1]",
     "macmini.mouriya.lan",
+    "tokentracker.int.237575.xyz",
     "100.85.126.69",
     "100.64.0.1",
     "100.127.255.254",
@@ -24,7 +25,7 @@ describe("isLocalDashboardHost", () => {
 
   it("treats any host with injected runtime config as local", () => {
     vi.stubGlobal("window", {
-      location: { hostname: "tokentracker.int.237575.xyz" },
+      location: { hostname: "custom.example.internal" },
       __TOKENTRACKER_RUNTIME_CONFIG__: { baseUrl: "https://srctyff5.us-east.insforge.app" },
     });
     expect(isLocalDashboardHost()).toBe(true);
@@ -38,6 +39,7 @@ describe("isLocalDashboardHost", () => {
     "100.128.0.1",
     "192.168.1.22",
     "mouriya.lan.evil.test",
+    "int.237575.xyz.evil.test",
   ])("does not treat %s as a local dashboard host", (hostname) => {
     vi.stubGlobal("window", { location: { hostname } });
     expect(isLocalDashboardHost()).toBe(false);
